@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Misfar ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: "Poppins", sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%, #ff7eb3 0%, transparent 30%),
+        radial-gradient(circle at 80% 80%, #a855f7 0%, transparent 30%),
+        linear-gradient(135deg, #180018, #3b092d, #12001f);
+    color: white;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    animation: float 7s linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 0.8; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Main layout */
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.card {
+    width: min(1000px, 95vw);
+    min-height: 600px;
+    border-radius: 35px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    display: flex;
+    overflow: hidden;
+}
+
+/* Left */
+.left {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+}
+
+.cake {
+    font-size: 150px;
+    filter: drop-shadow(0 10px 20px rgba(255,100,180,.4));
+    animation: cakeFloat 3s ease-in-out infinite;
+}
+
+@keyframes cakeFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+h1 {
+    font-size: 42px;
+    margin-top: 10px;
+    background: linear-gradient(90deg,#fff,#ff9dcc,#fff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    margin-top: 10px;
+    font-size: 17px;
+    color: #ffd6ec;
+}
+
+.heartButton {
+    margin-top: 35px;
+    width: 90px;
+    height: 90px;
+    border: none;
+    background: #ff3f81;
+    color: white;
+    font-size: 38px;
+    cursor: pointer;
+    transform: rotate(-45deg);
+    border-radius: 20px 0 20px 0;
+    box-shadow: 0 0 35px rgba(255,63,129,.7);
+    animation: pulse 1.5s infinite;
+}
+
+.heartButton span {
+    display: block;
+    transform: rotate(45deg);
+}
+
+@keyframes pulse {
+    0%,100% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.12); }
+}
+
+/* Right */
+.right {
+    width: 50%;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.right h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.message {
+    color: #ffe4f1;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.openButton {
+    margin-top: 30px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(90deg,#ff4081,#c026d3);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255,64,129,.3);
+}
+
+/* Popup */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.popup {
+    width: min(500px, 90vw);
+    padding: 40px 30px;
+    border-radius: 30px;
+    text-align: center;
+    background: linear-gradient(145deg,#43002f,#210021);
+    border: 1px solid rgba(255,255,255,.2);
+    box-shadow: 0 30px 100px rgba(0,0,0,.7);
+    animation: popupIn .4s ease;
+}
+
+@keyframes popupIn {
+    from {
+        transform: scale(.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.popup h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #ff9dcc;
+}
+
+.popup p {
+    line-height: 1.8;
+    color: #ffe5f1;
+}
+
+.close {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4081;
+    color: white;
+    cursor: pointer;
+}
+
+/* Yes / No */
+.choiceButtons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.yes, .no {
+    padding: 13px 35px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.yes {
+    background: #ff4081;
+    color: white;
+}
+
+.no {
+    background: #555;
+    color: white;
+    position: relative;
+}
+
+/* Celebration */
+.celebration {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    background:
+        radial-gradient(circle, #69004b, #160018);
+}
+
+.celebration h1 {
+    font-size: 55px;
+}
+
+.celebration p {
+    margin-top: 15px;
+    font-size: 20px;
+}
+
+.balloon {
+    position: absolute;
+    font-size: 55px;
+    animation: balloonUp 5s linear forwards;
+}
+
+@keyframes balloonUp {
+    from {
+        bottom: -100px;
+        opacity: 1;
+    }
+    to {
+        bottom: 110%;
+        opacity: 0;
+    }
+}
+
+/* Mobile */
+@media(max-width: 750px) {
+    body {
+        overflow-y: auto;
+    }
+
+    .card {
+        flex-direction: column;
+        margin: 20px 0;
+    }
+
+    .left, .right {
+        width: 100%;
+    }
+
+    .left {
+        padding: 35px 20px 20px;
+    }
+
+    .right {
+        padding: 25px;
+        text-align: center;
+    }
+
+    .cake {
+        font-size: 110px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .right h2 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+<div class="heart" style="left:10%;animation-delay:0s;">❤️</div>
+<div class="heart" style="left:25%;animation-delay:2s;">💕</div>
+<div class="heart" style="left:45%;animation-delay:4s;">💗</div>
+<div class="heart" style="left:65%;animation-delay:1s;">💖</div>
+<div class="heart" style="left:85%;animation-delay:3s;">❤️</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <!-- LEFT SIDE -->
+        <div class="left">
+
+            <div class="cake">🎂</div>
+
+            <h1>Happy Birthday<br>My Misfar ❤️</h1>
+
+            <p class="subtitle">
+                A little surprise from your Farmis 💕
+            </p>
+
+            <button class="heartButton" onclick="lovePopup()">
+                <span>❤️</span>
+            </button>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="right">
+
+            <h2>For The Most Beautiful Girl ✨</h2>
+
+            <p class="message">
+                Today is a very special day because the most
+                beautiful girl came into this world. ❤️
+                <br><br>
+                Misfar, this little website is just a tiny way
+                of showing you how special you are to me.
+            </p>
+
+            <button class="openButton" onclick="foreverPopup()">
+                💌 One More Surprise
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LOVE POPUP -->
+<div class="overlay" id="loveOverlay">
+
+    <div class="popup">
+
+        <h2>❤️ For My Girl ❤️</h2>
+
+        <p>
+            I love you the most, my girl. ❤️
+            <br><br>
+            You are the most beautiful girl
+            I have ever seen, and the most beautiful
+            soul God has ever created in this world
+            or hereafter. ✨
+            <br><br>
+            You are truly special to me, Misfar. 💕
+        </p>
+
+        <button class="close" onclick="closePopup('loveOverlay')">
+            ❤️ Close
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- FOREVER POPUP -->
+<div class="overlay" id="foreverOverlay">
+
+    <div class="popup">
+
+        <h2>💍 One Little Question...</h2>
+
+        <p style="font-size:20px;">
+            Can you stay with me forever? ❤️
+        </p>
+
+        <div class="choiceButtons">
+
+            <button class="yes" onclick="sayYes()">
+                YES ❤️
+            </button>
+
+            <button class="no" id="noButton">
+                NO 😏
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CELEBRATION -->
+<div class="celebration" id="celebration">
+
+    <h1>🎉 Congratulations! ❤️</h1>
+
+    <p>
+        You just made Farmis the happiest person alive. 🥹❤️
+    </p>
+
+    <p>
+        Happy Birthday, My Misfar! 🎂💕
+    </p>
+
+    <p>
+        Thank you for being mine. ❤️
+    </p>
+
+</div>
+
+
+<script>
+
+/* Love popup */
+function lovePopup() {
+    document.getElementById("loveOverlay").style.display = "flex";
+}
+
+/* Forever popup */
+function foreverPopup() {
+    document.getElementById("foreverOverlay").style.display = "flex";
+}
+
+/* Close popup */
+function closePopup(id) {
+    document.getElementById(id).style.display = "none";
+}
+
+
+/* NO button playful movement */
+const noButton = document.getElementById("noButton");
+
+noButton.addEventListener("mouseover", moveNoButton);
+noButton.addEventListener("touchstart", moveNoButton);
+
+function moveNoButton() {
+
+    const x = Math.random() * 250 - 125;
+    const y = Math.random() * 180 - 90;
+
+    noButton.style.transform =
+        `translate(${x}px, ${y}px)`;
+}
+
+
+/* YES clicked */
+function sayYes() {
+
+    document.getElementById("foreverOverlay").style.display = "none";
+
+    document.getElementById("celebration").style.display = "flex";
+
+    createBalloons();
+
+}
+
+
+/* Balloons */
+function createBalloons() {
+
+    const balloons = ["🎈","🎈","🎈","🎈","🎈","❤️","💕","🎉"];
+
+    balloons.forEach((item, index) => {
+
+        const balloon = document.createElement("div");
+
+        balloon.className = "balloon";
+        balloon.innerHTML = item;
+
+        balloon.style.left =
+            Math.random() * 100 + "%";
+
+        balloon.style.animationDelay =
+            (index * 0.3) + "s";
+
+        document.body.appendChild(balloon);
+
+        setTimeout(() => {
+            balloon.remove();
+        }, 6000);
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
